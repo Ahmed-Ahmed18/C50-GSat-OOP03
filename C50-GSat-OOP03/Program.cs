@@ -1,6 +1,9 @@
-﻿class Progarm 
+﻿using C50_GSat_OOP02;
+using C50_GSat_OOP03;
+
+class Progarm 
 {
-    static void main(String[] args)
+    static void Main(String[] args)
     {
         #region Part1
 
@@ -44,6 +47,103 @@
         // because the sealed keyword prevent child classes from changing its implementation by overriding.
         #endregion
 
+        #endregion
+
+        #region Part2
+        Driver driver =new Driver(1,"Ahmed Sayed",01123360123);
+
+        DeliveryCenter center01 = new DeliveryCenter("Cairo",driver);
+
+        DeliveryAddress address01 = new DeliveryAddress("Cairo", "Nasr City", 10);
+
+        StandardShipment standard01 = new StandardShipment(
+            "ST01",
+            "Books",
+            5,
+            50,
+            address01
+        );
+
+
+        DeliveryAddress address02 = new DeliveryAddress("Giza", "Dokki", 20);
+
+        ExpressShipment express01 = new ExpressShipment(
+            "EX01",
+            "Laptop",
+            3,
+            50,
+            address02,
+            30
+        );
+
+        DeliveryAddress address03 = new DeliveryAddress("Alexandria", "Miami", 15);
+
+        InternationalShipment international01 = new InternationalShipment(
+            "IN001",
+            "Mobile",
+            2,
+            50,
+            address03,
+            "USA",
+            100
+        );
+
+        center01.AddShipment( standard01 );
+        center01.AddShipment(express01);
+        center01.AddShipment(standard01);
+        
+
+        center01.PrintAllShipments();
+
+        Console.WriteLine("===============================================================================");
+
+        Console.WriteLine("Printing Using DeliveryHelper......\n");
+
+        DeliveryHelper.PrintShipmentDetails(standard01);
+        DeliveryHelper.PrintShipmentDetails(international01);
+        DeliveryHelper.PrintShipmentDetails(express01);
+
+        Console.WriteLine("===============================================================================");
+
+        Console.WriteLine("Updating Weights.......\n");
+        standard01.UpdateWeight(500);
+        Console.WriteLine("------------------");
+        standard01.UpdateWeight(500, 55);
+
+        Console.WriteLine("-------------------------------------");
+
+        express01.UpdateWeight(600);
+        Console.WriteLine("------------------");
+        express01.UpdateWeight(600, 65);
+
+        Console.WriteLine("-------------------------------------");
+
+        international01.UpdateWeight(1200);
+        Console.WriteLine("------------------");
+        international01.UpdateWeight(1200, 125);
+
+        Console.WriteLine("===============================================================================");
+
+        Console.WriteLine("Printing Using Shipment[]...\n");
+        Shipment[] shipments = new Shipment[3];
+
+        shipments[0] = new StandardShipment("ST001", "Books", 5, 50, address01);
+
+        shipments[1] = new ExpressShipment("EX001", "Laptop", 3, 50, address02, 30);
+
+        shipments[2] = new InternationalShipment("IN001", "Mobile", 2, 50, address03, "USA", 100);
+
+        foreach (var shipment in shipments)
+        {
+            shipment.PrintShipment();
+            Console.WriteLine("---------------------------------------------------[");
+        }
+
+        // Sealed Class:
+        // Prevents other classes from inheriting from CompletedShipment
+
+        // Sealed Method:
+        // Prevents derived classes from overriding GenerateCustomsReport() again
         #endregion
     }
 }
